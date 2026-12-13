@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sdoh_postgres
+    environment:
+      POSTGRES_USER: sdoh_user
+      POSTGRES_PASSWORD: sdoh_dev_password
+      POSTGRES_DB: sdoh_app
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdoh_user -d sdoh_app"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    container_name: sdoh_hapi_fhir
+    ports:
+      - "8080:8080"
+    environment:
+      spring.datasource.url: jdbc:postgresql://postgres:5432/sdoh_app
+      spring.datasource.username: sdoh_user
+      spring.datasource.password: sdoh_dev_password
+      spring.datasource.driverClassName: org.postgresql.Driver
+      spring.jpa.properties.hibernate.dialect: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgres94Dialect
+      hapi.fhir.fhir_version: R4
+      hapi.fhir.allow_external_references: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pg_data:
