@@ -273,6 +273,28 @@ ORGANIZATIONS: List[Dict[str, Any]] = [
                 "postalCode": "30344",
                 "country": "USA"
             }
+        ],
+        "extension": [
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/zip-code",
+                "valueString": "30344"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/transit-accessible",
+                "valueBoolean": True
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/max-household-size",
+                "valueInteger": 8
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/dietary-options",
+                "valueString": "general,halal,kosher,vegan,gluten-free"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/weekend-hours",
+                "valueBoolean": True
+            }
         ]
     },
     {
@@ -318,6 +340,28 @@ ORGANIZATIONS: List[Dict[str, Any]] = [
                 "state": "GA",
                 "postalCode": "30318",
                 "country": "USA"
+            }
+        ],
+        "extension": [
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/zip-code",
+                "valueString": "30318"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/transit-accessible",
+                "valueBoolean": True
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/max-household-size",
+                "valueInteger": 5
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/dietary-options",
+                "valueString": "general,vegan,gluten-free"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/weekend-hours",
+                "valueBoolean": False
             }
         ]
     },
@@ -365,6 +409,28 @@ ORGANIZATIONS: List[Dict[str, Any]] = [
                 "postalCode": "30315",
                 "country": "USA"
             }
+        ],
+        "extension": [
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/zip-code",
+                "valueString": "30315"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/transit-accessible",
+                "valueBoolean": False
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/max-household-size",
+                "valueInteger": 4
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/dietary-options",
+                "valueString": "general,halal"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/weekend-hours",
+                "valueBoolean": True
+            }
         ]
     },
     {
@@ -410,6 +476,28 @@ ORGANIZATIONS: List[Dict[str, Any]] = [
                 "state": "GA",
                 "postalCode": "30318",
                 "country": "USA"
+            }
+        ],
+        "extension": [
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/zip-code",
+                "valueString": "30318"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/transit-accessible",
+                "valueBoolean": True
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/max-household-size",
+                "valueInteger": 6
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/dietary-options",
+                "valueString": "general,vegan,kosher"
+            },
+            {
+                "url": "http://sdoh-navigator.local/fhir/StructureDefinition/weekend-hours",
+                "valueBoolean": True
             }
         ]
     }

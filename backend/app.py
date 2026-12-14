@@ -9,6 +9,7 @@ import logging
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import requests
+import matcher
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("sdoh_backend")
@@ -141,6 +142,54 @@ def get_pantries():
         return jsonify(pantries), 200
     except Exception as exc:
         logger.exception("Error in get_pantries: %s", exc)
+        return jsonify({"error": str(exc)}), 500
+
+
+@app.route("/api/pantries/match", methods=["POST"])
+def match_pantries():
+    """
+    Accepts patient_id and optional constraints (needs_transit, household_size, dietary_need, urgent).
+    Fetches patient and organizations from HAPI FHIR R4, runs matcher.rank_pantries(),
+    and returns ranked pantries with scores and match reasons.
+    """
+    data = request.get_json() or {}
+    patient_id = data.get("patient_id")
+    if not patient_id:
+        return jsonify({"error": "Missing required field: patient_id"}), 400
+
+    needs_transit = bool(data.get("needs_transit", False))
+    household_size = int(data.get("household_size", 1))
+    dietary_need = data.get("dietary_need")
+    urgent = bool(data.get("urgent", False))
+
+    try:
+        # 1. Fetch Patient from FHIR
+        pat_resp = fhir_request("GET", f"Patient/{patient_id}")
+        if pat_resp.status_code != 200:
+            return jsonify({"error": f"Patient/{patient_id} not found in FHIR server"}), 404
+        patient_resource = pat_resp.json()
+
+        # 2. Fetch Organizations (Pantries) from FHIR
+        org_resp = fhir_request("GET", "Organization", params={"_count": 50})
+        if org_resp.status_code != 200:
+            return jsonify({"error": "Failed to fetch organizations from FHIR server"}), org_resp.status_code
+
+        org_bundle = org_resp.json()
+        pantry_resources = [entry.get("resource", {}) for entry in org_bundle.get("entry", [])]
+
+        # 3. Run ranking engine
+        ranked = matcher.rank_pantries(
+            patient_resource=patient_resource,
+            pantry_resources=pantry_resources,
+            needs_transit=needs_transit,
+            household_size=household_size,
+            dietary_need=dietary_need,
+            urgent=urgent
+        )
+
+        return jsonify(ranked), 200
+    except Exception as exc:
+        logger.exception("Error in match_pantries: %s", exc)
         return jsonify({"error": str(exc)}), 500
 
 
